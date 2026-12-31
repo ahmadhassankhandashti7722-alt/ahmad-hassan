@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ahmad Hassan — BS Computer Science student and aspiring software developer.">
+  <title>Ahmad Hassan | Portfolio</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a30;--text:#edf2ff;--muted:#aab6d3;--accent:#73e0c1;--accent2:#8ca8ff}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at 80% 10%,#1a3150 0,transparent 28%),var(--bg);color:var(--text);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,90%);margin:auto}
+    header{position:sticky;top:0;background:#0b1020e8;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #ffffff12}
+    nav{display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:18px}
+    .brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+    .navlinks a:hover{color:var(--accent)}
+    .hero{min-height:77vh;display:grid;align-items:center;padding:75px 0}
+    .tag{display:inline-block;border:1px solid #73e0c155;color:var(--accent);padding:6px 13px;border-radius:99px;font-size:.85rem}
+    h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:1.05;margin:22px 0}
+    h1 span{color:var(--accent)}
+    .lead{font-size:1.15rem;color:var(--muted);max-width:650px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+    .btn{padding:12px 19px;border-radius:12px;background:var(--accent);color:#07131a;font-weight:750}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff35}
+    section{padding:65px 0}
+    .eyebrow{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+    h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:7px 0 24px}
+    .card{background:linear-gradient(145deg,#17223b,#10182b);border:1px solid #ffffff12;border-radius:20px;padding:25px}
+    .about-grid,.two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:#ffffff0c;border:1px solid #ffffff18;padding:8px 13px;border-radius:99px;color:#dbe5ff}
+    .timeline{display:grid;gap:14px}
+    .item{border-left:2px solid var(--accent);padding:4px 0 4px 18px}
+    .item h3{margin:0 0 4px}
+    .project{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+    .contact a{color:var(--accent)}
+    footer{padding:25px 0;border-top:1px solid #ffffff14;color:var(--muted);font-size:.9rem}
+    @media(max-width:700px){.navlinks{gap:11px;font-size:.8rem}.about-grid,.two{grid-template-columns:1fr}.hero{min-height:68vh;padding:55px 0}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="#home">AH<span>.</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+</nav></header>
+<main>
+  <section class="hero wrap" id="home">
+    <div>
+      <span class="tag">BS Artificial Intelligence Student</span>
+      <h1>Hi, I'm<br><span>Ahmad Hassan.</span></h1>
+      <p class="lead">Learning to turn ideas into working code. I’m a first-semester Artificial Intelligence student from Pakistan, building my programming knowledge one step at a time.</p>
+      <div class="actions"><a class="btn" href="#projects">Explore My Journey ↗</a><a class="btn secondary" href="#contact">Get in Touch</a></div>
+    </div>
+  </section>
+  <section class="wrap" id="about">
+    <div class="eyebrow">A little introduction</div><h2>About Me</h2>
+    <div class="about-grid">
+      <div class="card"><p class="muted">My name is Ahmad Hassan. I’m a first-semester BS Artificial Intelligence student. I enjoy learning how technology works, solving problems, and exploring programming. My goal is to keep improving through practice and by creating useful projects.</p></div>
+      <div class="card"><h3>What I'm focused on</h3><p class="muted">Learning programming fundamentals, improving problem-solving, and building confidence with technology.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="education">
+    <div class="eyebrow">My studies</div><h2>Education</h2>
+    <div class="timeline">
+      <div class="card item"><h3>BS Artificial Intelligence</h3><div class="muted">First Semester · 2026 – Present</div><p class="muted">The Islamia University of Bahawalpur (IUB), RYK Campus</p></div>
+      <div class="card item"><h3>Intermediate (ICS)</h3><div class="muted">Completed</div><p class="muted">Add your college name and year here.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="journey">
+    <div class="eyebrow">Step by step</div><h2>My Journey</h2>
+    <div class="two">
+      <div class="card"><h3>Learning</h3><p class="muted">Developing my understanding of artificial intelligence, programming, and problem-solving.</p></div>
+      <div class="card"><h3>Growing</h3><p class="muted">Practising regularly and working towards becoming a skilled software developer.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="skills">
+    <div class="eyebrow">What I'm learning</div><h2>Skills</h2>
+    <div class="card chips"><span class="chip">C++ Basics</span><span class="chip">Programming Fundamentals</span><span class="chip">Problem Solving</span><span class="chip">HTML (Learning)</span><span class="chip">CSS (Learning)</span></div>
+  </section>
+  <section class="wrap" id="projects">
+    <div class="eyebrow">Things I create</div><h2>Projects</h2>
+    <div class="card project"><div><h3>My First Projects</h3><p class="muted">My projects will be added here as I learn and build more. Check back soon!</p></div><span class="chip" style="width:max-content">Coming soon</span></div>
+  </section>
+  <section class="wrap contact" id="contact">
+    <div class="eyebrow">Let's connect</div><h2>Say Hello</h2>
+    <div class="card"><p class="muted">Have a question or want to connect? Add your email and profile links here.</p><p>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p><p>GitHub: <a href="#">Add your GitHub profile</a></p></div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Ahmad Hassan · Personal Portfolio</div></footer>
+</body>
+</html>
