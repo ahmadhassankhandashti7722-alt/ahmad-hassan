@@ -1,542 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ahmad Hassan — BS Artificial intelligence student and aspiring software developer.">
-  <title>Ahmad Hassan | Portfolio</title>
-  <style>
-    :root{--bg:#0b1020;--panel:#121a30;--text:#edf2ff;--muted:#aab6d3;--accent:#73e0c1;--accent2:#8ca8ff}
-    *{box-sizing:border-box;scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at 80% 10%,#1a3150 0,transparent 28%),var(--bg);color:var(--text);line-height:1.65}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,90%);margin:auto}
-    header{position:sticky;top:0;background:#0b1020e8;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #ffffff12}
-    nav{display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:18px}
-    .brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--accent)}
-    .navlinks{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
-    .navlinks a:hover{color:var(--accent)}
-    .hero{min-height:77vh;display:grid;align-items:center;padding:75px 0}
-    .tag{display:inline-block;border:1px solid #73e0c155;color:var(--accent);padding:6px 13px;border-radius:99px;font-size:.85rem}
-    h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:1.05;margin:22px 0}
-    h1 span{color:var(--accent)}
-    .lead{font-size:1.15rem;color:var(--muted);max-width:650px}
-    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
-    .btn{padding:12px 19px;border-radius:12px;background:var(--accent);color:#07131a;font-weight:750}
-    .btn.secondary{background:transparent;color:var(--text);border:1px solid #ffffff35}
-    section{padding:65px 0}
-    .eyebrow{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:2px;font-weight:800}
-    h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:7px 0 24px}
-    .card{background:linear-gradient(145deg,#17223b,#10182b);border:1px solid #ffffff12;border-radius:20px;padding:25px}
-    .about-grid,.two{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
-    .muted{color:var(--muted)}
-    .chips{display:flex;flex-wrap:wrap;gap:10px}
-    .chip{background:#ffffff0c;border:1px solid #ffffff18;padding:8px 13px;border-radius:99px;color:#dbe5ff}
-    .timeline{display:grid;gap:14px}
-    .item{border-left:2px solid var(--accent);padding:4px 0 4px 18px}
-    .item h3{margin:0 0 4px}
-    .project{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
-    .contact a{color:var(--accent)}
-    footer{padding:25px 0;border-top:1px solid #ffffff14;color:var(--muted);font-size:.9rem}
-    @media(max-width:700px){.navlinks{gap:11px;font-size:.8rem}.about-grid,.two{grid-template-columns:1fr}.hero{min-height:68vh;padding:55px 0}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Hassan | Portfolio & Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#111c3c,#2455a4)}
+header h1{font-size:34px;margin:0 0 10px}
+header p{color:#dbeafe}
+nav{margin-top:20px}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+main{max-width:900px;margin:auto;padding:18px}
+section{background:#151e35;border:1px solid #293653;border-radius:16px;padding:22px;margin:22px 0;text-align:center}
+h2{color:#60d9ff}
+p{line-height:1.6;color:#cbd5e1}
+button{background:#2563eb;color:white;border:0;border-radius:8px;padding:11px 17px;margin:5px;font-size:15px;cursor:pointer}
+button:hover{background:#1d4ed8}
+canvas{background:#080d19;border:2px solid #405273;border-radius:10px;max-width:100%;touch-action:none}
+.score{color:#7ef0c4;font-weight:bold;margin:12px}
+footer{text-align:center;padding:25px;color:#9ca3af}
+</style>
 </head>
 <body>
-<header><nav class="wrap">
-  <a class="brand" href="#home">AH<span>.</span></a>
-  <div class="navlinks">
-    <a href="#about">About</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-  </div>
-</nav></header>
+
+<header>
+<h1>AHMAD HASSAN</h1>
+<p>BS Artificial Intelligence Student | Aspiring Developer</p>
+<nav>
+<a href="#about">About</a>
+<a href="#games">Games</a>
+<a href="#skills">Skills</a>
+</nav>
+</header>
+
 <main>
-  <section class="hero wrap" id="home">
-    <div>
-      <span class="tag">BS Artificial Intelligence Student</span>
-      <h1>Hi, I'm<br><span>Ahmad Hassan.</span></h1>
-      <p class="lead">Learning to turn ideas into working code. I’m a first-semester Artificial Intelligence student from Pakistan, building my programming knowledge one step at a time.</p>
-      <div class="actions"><a class="btn" href="#projects">Explore My Journey ↗</a><a class="btn secondary" href="#contact">Get in Touch</a></div>
-    </div>
-  </section>
-  <section class="wrap" id="about">
-    <div class="eyebrow">A little introduction</div><h2>About Me</h2>
-    <div class="about-grid">
-      <div class="card"><p class="muted">My name is Ahmad Hassan. I’m a first-semester BS Artificial Intelligence student. I enjoy learning how technology works, solving problems, and exploring programming. My goal is to keep improving through practice and by creating useful projects.</p></div>
-      <div class="card"><h3>What I'm focused on</h3><p class="muted">Learning programming fundamentals, improving problem-solving, and building confidence with technology.</p></div>
-    </div>
-  </section>
-  <section class="wrap" id="education">
-    <div class="eyebrow">My studies</div><h2>Education</h2>
-    <div class="timeline">
-      <div class="card item"><h3>BS Artificial Intelligence</h3><div class="muted">First Semester · 2026 – Present</div><p class="muted">The Islamia University of Bahawalpur (IUB), RYK Campus</p></div>
-      <div class="card item"><h3>Intermediate (ICS)</h3><div class="muted">Completed</div><p class="muted">Add your college name and year here.</p></div>
-    </div>
-  </section>
-  <section class="wrap" id="journey">
-    <div class="eyebrow">Step by step</div><h2>My Journey</h2>
-    <div class="two">
-      <div class="card"><h3>Learning</h3><p class="muted">Developing my understanding of artificial intelligence, programming, and problem-solving.</p></div>
-      <div class="card"><h3>Growing</h3><p class="muted">Practising regularly and working towards becoming a skilled software developer.</p></div>
-    </div>
-  </section>
-  <section class="wrap" id="skills">
-    <div class="eyebrow">What I'm learning</div><h2>Skills</h2>
-    <div class="card chips"><span class="chip">C++ Basics</span><span class="chip">Programming Fundamentals</span><span class="chip">Problem Solving</span><span class="chip">HTML (Learning)</span><span class="chip">CSS (Learning)</span></div>
-  </section>
-  <section class="wrap" id="projects">
-    <div class="eyebrow">Things I create</div><h2>Projects</h2>
-    <div class="card project"><div><h3>My First Projects</h3><p class="muted">My projects will be added here as I learn and build more. Check back soon!</p></div><span class="chip" style="width:max-content">Coming soon</span></div>
-  </section>
-  <section class="wrap contact" id="contact">
-    <div class="eyebrow">Let's connect</div><h2>Say Hello</h2>
-    <div class="card"><p class="muted">Have a question or want to connect? Add your email and profile links here.</p><p>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p><p>GitHub: <a href="#">Add your GitHub profile</a></p></div>
-  </section>
+<section id="about">
+<h2>About Me</h2>
+<p>Hello! I am Ahmad Hassan, a BS Artificial Intelligence student. I am learning programming, web development and modern technologies. Welcome to my personal portfolio and gaming zone!</p>
+</section>
+
+<section id="skills">
+<h2>My Skills & Interests</h2>
+<p>Artificial Intelligence • HTML • CSS • JavaScript • Technology • Gaming</p>
+</section>
+
+<div id="games">
+<h2 style="text-align:center">🎮 MY GAMING ZONE</h2>
+
+<section>
+<h2>🏎️ Car Racing</h2>
+<p>Drive your car and avoid the traffic!</p>
+<canvas id="carCanvas" width="300" height="400"></canvas>
+<div class="score">Score: <span id="carScore">0</span></div>
+<button onclick="carMove(-1)">⬅ Left</button>
+<button onclick="carMove(1)">Right ➡</button>
+<button onclick="startCar()">Restart</button>
+</section>
+
+<section>
+<h2>🐦 Sky Flyer</h2>
+<p>Fly through the gaps and avoid the pipes!</p>
+<canvas id="birdCanvas" width="300" height="400"></canvas>
+<div class="score">Score: <span id="birdScore">0</span></div>
+<button onclick="birdJump()">FLY UP</button>
+<button onclick="startBird()">Restart</button>
+</section>
+
+<section>
+<h2>🍉 Fruit Catch</h2>
+<p>Catch the falling fruits with your basket!</p>
+<canvas id="fruitCanvas" width="300" height="400"></canvas>
+<div class="score">Score: <span id="fruitScore">0</span></div>
+<button onclick="fruitMove(-1)">⬅ Left</button>
+<button onclick="fruitMove(1)">Right ➡</button>
+<button onclick="startFruit()">Restart</button>
+</section>
+
+<section>
+<h2>🧩 Maze Escape</h2>
+<p>Find your way to the green exit!</p>
+<canvas id="mazeCanvas" width="300" height="300"></canvas>
+<div class="score" id="mazeStatus">Reach the green square!</div>
+<div>
+<button onclick="mazeMove(0,-1)">⬆</button><br>
+<button onclick="mazeMove(-1,0)">⬅</button>
+<button onclick="mazeMove(0,1)">⬇</button>
+<button onclick="mazeMove(1,0)">➡</button>
+</div>
+<button onclick="startMaze()">Restart Maze</button>
+</section>
+</div>
 </main>
-<footer><div class="wrap">© 2026 Ahmad Hassan · Personal Portfolio</div></footer>
-</body>
 
-<style>
-#tic-game {
-  max-width: 420px;
-  margin: 35px auto;
-  padding: 25px;
-  text-align: center;
-  background: #101b35;
-  color: white;
-  border-radius: 18px;
-  font-family: Arial, sans-serif;
-}
-#tic-game h2 { color: #9daaff; }
-#tic-board {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  max-width: 285px;
-  margin: 20px auto;
-}
-.tic-cell {
-  aspect-ratio: 1;
-  font-size: 35px;
-  font-weight: bold;
-  color: white;
-  background: #26365d;
-  border: 1px solid #7182c4;
-  border-radius: 12px;
-}
-#tic-status { margin: 15px; }
-#tic-reset {
-  background: #7667ff;
-  color: white;
-  border: 0;
-  padding: 12px 24px;
-  border-radius: 9px;
-  cursor: pointer;
-}
-</style>
-
-<section id="tic-game">
-  <h2>🎮 Tic Tac Toe</h2>
-  <p>Play with your friend!</p>
-  <p id="tic-status">Player X's turn</p>
-  <div id="tic-board">
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-    <button class="tic-cell"></button>
-  </div>
-  <button id="tic-reset">Restart Game</button>
-</section>
+<footer>© 2027 Ahmad Hassan | Personal Portfolio</footer>
 
 <script>
-(function () {
-  const cells = document.querySelectorAll("#tic-board .tic-cell");
-  const status = document.getElementById("tic-status");
-  const reset = document.getElementById("tic-reset");
-  let player = "X";
-  let finished = false;
+// CAR RACING GAME
+const carCanvas=document.getElementById("carCanvas");
+const carCtx=carCanvas.getContext("2d");
+let carX=135,carTraffic=[],carPoints=0,carTimer=null,carEnded=false;
 
-  const wins = [
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[1,4,7],[2,5,8],
-    [0,4,8],[2,4,6]
-  ];
-
-  cells.forEach((cell) => {
-    cell.addEventListener("click", () => {
-      if (finished || cell.textContent) return;
-
-      cell.textContent = player;
-
-      if (wins.some(line =>
-        line.every(i => cells[i].textContent === player)
-      )) {
-        status.textContent = "🎉 Player " + player + " wins!";
-        finished = true;
-      } else if ([...cells].every(c => c.textContent)) {
-        status.textContent = "It's a draw!";
-        finished = true;
-      } else {
-        player = player === "X" ? "O" : "X";
-        status.textContent = "Player " + player + "'s turn";
-      }
-    });
-  });
-
-  reset.addEventListener("click", () => {
-    cells.forEach(c => c.textContent = "");
-    player = "X";
-    finished = false;
-    status.textContent = "Player X's turn";
-  });
-})();
-
-<style>
-#snake-section {
-  max-width: 420px;
-  margin: 35px auto;
-  padding: 22px;
-  background: #101b35;
-  color: white;
-  text-align: center;
-  border-radius: 18px;
-  font-family: Arial, sans-serif;
+function drawCar(x,y,color){
+ carCtx.fillStyle=color;
+ carCtx.fillRect(x,y,30,48);
+ carCtx.fillStyle="#dbeafe";
+ carCtx.fillRect(x+5,y+7,20,12);
+ carCtx.fillStyle="#111";
+ carCtx.fillRect(x+2,y+38,7,8);
+ carCtx.fillRect(x+21,y+38,7,8);
 }
-#snake-section h2 { color: #8cffb0; }
-#snakeCanvas {
-  width: 100%;
-  max-width: 320px;
-  background: #071323;
-  border: 2px solid #4bca87;
-  border-radius: 10px;
-  touch-action: none;
+function carDraw(){
+ carCtx.fillStyle="#252d3d";
+ carCtx.fillRect(0,0,300,400);
+ carCtx.strokeStyle="white";
+ carCtx.setLineDash([18,15]);
+ carCtx.lineWidth=3;
+ carCtx.beginPath();
+ carCtx.moveTo(150,0);
+ carCtx.lineTo(150,400);
+ carCtx.stroke();
+ carCtx.setLineDash([]);
+ drawCar(carX,330,"#22d3ee");
+ carTraffic.forEach(t=>drawCar(t.x,t.y,"#ef4444"));
 }
-.snake-btn {
-  padding: 10px 17px;
-  margin: 5px;
-  border: 0;
-  border-radius: 8px;
-  background: #35a96c;
-  color: white;
-  font-weight: bold;
+function carTick(){
+ if(carEnded)return;
+ if(Math.random()<0.035){
+ carTraffic.push({x:Math.random()<0.5?75:195,y:-50});
+ }
+ carTraffic.forEach(t=>t.y+=5);
+ carTraffic=carTraffic.filter(t=>t.y<410);
+ for(let t of carTraffic){
+ if(carX<t.x+30&&carX+30>t.x&&330<t.y+48&&378>t.y){
+ carEnded=true;
+ clearInterval(carTimer);
+ carDraw();
+ carCtx.fillStyle="white";
+ carCtx.font="bold 23px Arial";
+ carCtx.fillText("GAME OVER",75,205);
+ return;
+ }
+ }
+ carPoints++;
+ document.getElementById("carScore").textContent=carPoints;
+ carDraw();
 }
-.snake-controls {
-  display: grid;
-  grid-template-columns: repeat(3, 55px);
-  justify-content: center;
-  gap: 5px;
-  margin-top: 12px;
+function carMove(d){
+ if(carEnded)return;
+ carX=Math.max(65,Math.min(205,carX+d*30));
+ carDraw();
 }
-.snake-controls button { height: 42px; }
-</style>
-
-<section id="snake-section">
-  <h2>🐍 Snake Game</h2>
-  <p>Score: <span id="snakeScore">0</span></p>
-  <canvas id="snakeCanvas" width="320" height="320"></canvas>
-  <p id="snakeStatus">Press Start to play!</p>
-  <button class="snake-btn" id="snakeStart">Start Game</button>
-  <button class="snake-btn" id="snakeRestart">Restart</button>
-  <div class="snake-controls">
-    <span></span>
-    <button class="snake-btn" data-dir="up">⬆️</button>
-    <span></span>
-    <button class="snake-btn" data-dir="left">⬅️</button>
-    <button class="snake-btn" data-dir="down">⬇️</button>
-    <button class="snake-btn" data-dir="right">➡️</button>
-  </div>
-</section>
-
-<script>
-(function(){
-  const canvas = document.getElementById("snakeCanvas");
-  const ctx = canvas.getContext("2d");
-  const scoreEl = document.getElementById("snakeScore");
-  const statusEl = document.getElementById("snakeStatus");
-  const startBtn = document.getElementById("snakeStart");
-  const restartBtn = document.getElementById("snakeRestart");
-
-  const size = 16;
-  let snake, food, direction, nextDirection, score;
-  let running = false, timer = null;
-
-  function setup(){
-    snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-    direction = {x:1,y:0};
-    nextDirection = {x:1,y:0};
-    score = 0;
-    scoreEl.textContent = score;
-    food = {x:5,y:5};
-    running = false;
-    clearInterval(timer);
-    draw();
-    statusEl.textContent = "Press Start to play!";
-  }
-
-  function draw(){
-    ctx.fillStyle = "#071323";
-    ctx.fillRect(0,0,320,320);
-    ctx.fillStyle = "#ff6060";
-    ctx.fillRect(food.x*size,food.y*size,size-2,size-2);
-    snake.forEach((part,i)=>{
-      ctx.fillStyle = i===0 ? "#8cffb0" : "#35a96c";
-      ctx.fillRect(part.x*size,part.y*size,size-2,size-2);
-    });
-  }
-
-  function placeFood(){
-    do {
-      food = {
-        x:Math.floor(Math.random()*20),
-        y:Math.floor(Math.random()*20)
-      };
-    } while(snake.some(p=>p.x===food.x && p.y===food.y));
-  }
-
-  function tick(){
-    direction = nextDirection;
-    const head = {
-      x:snake[0].x+direction.x,
-      y:snake[0].y+direction.y
-    };
-
-    if(head.x<0 || head.x>=20 || head.y<0 || head.y>=20 ||
-       snake.some(p=>p.x===head.x && p.y===head.y)){
-      running = false;
-      clearInterval(timer);
-      statusEl.textContent = "Game Over! Score: "+score;
-      return;
-    }
-
-    snake.unshift(head);
-
-    if(head.x===food.x && head.y===food.y){
-      score += 10;
-      scoreEl.textContent = score;
-      placeFood();
-    } else {
-      snake.pop();
-    }
-    draw();
-  }
-
-  function setDirection(d){
-    const dirs = {
-      up:{x:0,y:-1}, down:{x:0,y:1},
-      left:{x:-1,y:0}, right:{x:1,y:0}
-    };
-    const nd = dirs[d];
-    if(nd && !(nd.x===-direction.x && nd.y===-direction.y)){
-      nextDirection = nd;
-    }
-  }
-
-  function start(){
-    if(running) return;
-    if(!snake || statusEl.textContent.startsWith("Game Over")){
-      setup();
-    }
-    running = true;
-    statusEl.textContent = "Game running!";
-    timer = setInterval(tick,140);
-  }
-
-  startBtn.addEventListener("click",start);
-  restartBtn.addEventListener("click",()=>{
-    setup();
-    start();
-  });
-
-  document.querySelectorAll("#snake-section [data-dir]").forEach(btn=>{
-    btn.addEventListener("click",()=>setDirection(btn.dataset.dir));
-  });
-
-  document.addEventListener("keydown",e=>{
-    const keys = {
-      ArrowUp:"up", ArrowDown:"down",
-      ArrowLeft:"left", ArrowRight:"right"
-    };
-    if(keys[e.key]){
-      e.preventDefault();
-      setDirection(keys[e.key]);
-    }
-  });
-
-  setup();
-})();
-</script>
-/script>
-<style>
-#snake-section {
-  text-align: center;
-  padding: 25px 10px;
-  margin: 25px auto;
-  max-width: 500px;
-  background: #111827;
-  color: white;
-  border-radius: 15px;
+function startCar(){
+ clearInterval(carTimer);
+ carX=135;carTraffic=[];carPoints=0;carEnded=false;
+ document.getElementById("carScore").textContent="0";
+ carDraw();
+ carTimer=setInterval(carTick,100);
 }
-#snakeCanvas {
-  background: #020617;
-  border: 3px solid #22c55e;
-  max-width: 100%;
+startCar();
+
+// SKY FLYER GAME
+const birdCanvas=document.getElementById("birdCanvas");
+const birdCtx=birdCanvas.getContext("2d");
+let birdY=180,birdVelocity=0,birdPipes=[],birdPoints=0,birdTimer=null,birdEnded=false;
+
+function birdJump(){
+ if(!birdEnded)birdVelocity=-6;
 }
-#snake-section button {
-  padding: 10px 18px;
-  margin: 5px;
-  border: none;
-  border-radius: 8px;
-  background: #22c55e;
-  color: black;
-  font-weight: bold;
+function birdDraw(){
+ birdCtx.fillStyle="#172b4d";
+ birdCtx.fillRect(0,0,300,400);
+ birdCtx.fillStyle="#facc15";
+ birdCtx.beginPath();
+ birdCtx.arc(65,birdY,13,0,Math.PI*2);
+ birdCtx.fill();
+ birdCtx.fillStyle="#34d399";
+ birdPipes.forEach(p=>{
+ birdCtx.fillRect(p.x,0,48,p.gap-55);
+ birdCtx.fillRect(p.x,p.gap+55,48,400);
+ });
 }
-#snake-section .controls button {
-  min-width: 55px;
-  font-size: 20px;
+function birdTick(){
+ if(birdEnded)return;
+ birdVelocity+=0.35;
+ birdY+=birdVelocity;
+ if(birdPipes.length===0||birdPipes[birdPipes.length-1].x<155){
+ birdPipes.push({x:310,gap:120+Math.random()*150,passed:false});
+ }
+ birdPipes.forEach(p=>{
+ p.x-=3;
+ if(!p.passed&&p.x+48<65){
+ p.passed=true;
+ birdPoints++;
+ document.getElementById("birdScore").textContent=birdPoints;
+ }
+ if(65+13>p.x&&65-13<p.x+48&&(birdY-13<p.gap-55||birdY+13>p.gap+55)){
+ birdEnded=true;
+ }
+ });
+ birdPipes=birdPipes.filter(p=>p.x>-55);
+ if(birdY>387||birdY<13)birdEnded=true;
+ birdDraw();
+ if(birdEnded){
+ clearInterval(birdTimer);
+ birdCtx.fillStyle="white";
+ birdCtx.font="bold 22px Arial";
+ birdCtx.fillText("GAME OVER",75,205);
+ }
 }
-</style>
+function startBird(){
+ clearInterval(birdTimer);
+ birdY=180;birdVelocity=0;birdPipes=[];birdPoints=0;birdEnded=false;
+ document.getElementById("birdScore").textContent="0";
+ birdDraw();
+ birdTimer=setInterval(birdTick,30);
+}
+birdCanvas.addEventListener("click",birdJump);
+startBird();
 
-<section id="snake-section">
-  <h2>🐍 Snake Game</h2>
-  <p>Score: <span id="snakeScore">0</span></p>
-  <canvas id="snakeCanvas" width="300" height="300"></canvas>
-  <p id="snakeMessage">Press Start to Play!</p>
-  <button id="snakeStart">Start / Restart</button>
+// FRUIT CATCH GAME
+const fruitCanvas=document.getElementById("fruitCanvas");
+const fruitCtx=fruitCanvas.getContext("2d");
+let basketX=120,fruits=[],fruitPoints=0,fruitTimer=null,fruitEnded=false;
 
-  <div class="controls">
-    <div><button data-dir="up">⬆️</button></div>
-    <div>
-      <button data-dir="left">⬅️</button>
-      <button data-dir="down">⬇️</button>
-      <button data-dir="right">➡️</button>
-    </div>
-  </div>
-</section>
+function fruitMove(d){
+ basketX=Math.max(0,Math.min(240,basketX+d*25));
+ fruitDraw();
+}
+function fruitDraw(){
+ fruitCtx.fillStyle="#101b30";
+ fruitCtx.fillRect(0,0,300,400);
+ fruitCtx.fillStyle="#38bdf8";
+ fruitCtx.fillRect(basketX,350,60,18);
+ fruitCtx.fillStyle="#fbbf24";
+ fruits.forEach(f=>{
+ fruitCtx.beginPath();
+ fruitCtx.arc(f.x,f.y,11,0,Math.PI*2);
+ fruitCtx.fill();
+ });
+}
+function fruitTick(){
+ if(fruitEnded)return;
+ if(Math.random()<0.045){
+ fruits.push({x:15+Math.random()*270,y:-10});
+ }
+ fruits.forEach(f=>f.y+=4);
+ for(let f of fruits){
+ if(f.y>340&&f.y<370&&f.x>basketX-10&&f.x<basketX+70){
+ f.caught=true;
+ fruitPoints++;
+ document.getElementById("fruitScore").textContent=fruitPoints;
+ }
+ if(f.y>395&&!f.caught)fruitEnded=true;
+ }
+ fruits=fruits.filter(f=>!f.caught&&f.y<410);
+ fruitDraw();
+ if(fruitEnded){
+ clearInterval(fruitTimer);
+ fruitCtx.fillStyle="white";
+ fruitCtx.font="bold 22px Arial";
+ fruitCtx.fillText("GAME OVER",75,200);
+ }
+}
+function startFruit(){
+ clearInterval(fruitTimer);
+ basketX=120;fruits=[];fruitPoints=0;fruitEnded=false;
+ document.getElementById("fruitScore").textContent="0";
+ fruitDraw();
+ fruitTimer=setInterval(fruitTick,45);
+}
+startFruit();
 
-<script>
-(function () {
-  const canvas = document.getElementById("snakeCanvas");
-  const ctx = canvas.getContext("2d");
-  const scoreText = document.getElementById("snakeScore");
-  const message = document.getElementById("snakeMessage");
-  const startBtn = document.getElementById("snakeStart");
+// MAZE ESCAPE GAME
+const mazeCanvas=document.getElementById("mazeCanvas");
+const mazeCtx=mazeCanvas.getContext("2d");
+const maze=[
+ "##########",
+ "#S#......#",
+ "#.#.####.#",
+ "#.#....#.#",
+ "#.####.#.#",
+ "#......#.#",
+ "######.#.#",
+ "#......#E#",
+ "##########"
+];
+let playerX=1,playerY=1,mazeWon=false;
 
-  const size = 15;
-  const cells = 20;
-  let snake, food, direction, nextDirection, score, timer, running;
+function mazeDraw(){
+ mazeCtx.fillStyle="#101827";
+ mazeCtx.fillRect(0,0,300,300);
+ for(let y=0;y<maze.length;y++){
+ for(let x=0;x<maze[y].length;x++){
+ let cell=maze[y][x];
+ mazeCtx.fillStyle=cell==="#"?"#64748b":cell==="E"?"#22c55e":"#172b4d";
+ mazeCtx.fillRect(x*30,y*30,30,30);
+ }
+ }
+ mazeCtx.fillStyle="#facc15";
+ mazeCtx.beginPath();
+ mazeCtx.arc(playerX*30+15,playerY*30+15,10,0,Math.PI*2);
+ mazeCtx.fill();
+}
+function mazeMove(dx,dy){
+ if(mazeWon)return;
+ let nx=playerX+dx,ny=playerY+dy;
+ if(ny<0||ny>=maze.length||nx<0||nx>=maze[0].length)return;
+ if(maze[ny][nx]==="#")return;
+ playerX=nx;playerY=ny;
+ if(maze[ny][nx]==="E"){
+ mazeWon=true;
+ document.getElementById("mazeStatus").textContent="🎉 You escaped! Well done!";
+ }else{
+ document.getElementById("mazeStatus").textContent="Keep going! Find the exit.";
+ }
+ mazeDraw();
+}
+function startMaze(){
+ playerX=1;playerY=1;mazeWon=false;
+ document.getElementById("mazeStatus").textContent="Reach the green square!";
+ mazeDraw();
+}
+startMaze();
 
-  function randomFood() {
-    let f;
-    do {
-      f = {
-        x: Math.floor(Math.random() * cells),
-        y: Math.floor(Math.random() * cells)
-      };
-    } while (snake.some(s => s.x === f.x && s.y === f.y));
-    return f;
-  }
-
-  function draw() {
-    ctx.fillStyle = "#020617";
-    ctx.fillRect(0, 0, 300, 300);
-
-    ctx.fillStyle = "#22c55e";
-    snake.forEach((part, i) => {
-      ctx.fillRect(part.x * size + 1, part.y * size + 1, 13, 13);
-    });
-
-    ctx.fillStyle = "#ef4444";
-    ctx.fillRect(food.x * size + 2, food.y * size + 2, 11, 11);
-  }
-
-  function startGame() {
-    clearInterval(timer);
-    snake = [{x: 10, y: 10}];
-    direction = "right";
-    nextDirection = "right";
-    score = 0;
-    running = true;
-    scoreText.textContent = score;
-    message.textContent = "Use arrow buttons or keyboard!";
-    food = randomFood();
-    draw();
-    timer = setInterval(move, 140);
-  }
-
-  function changeDirection(d) {
-    const opposite = {
-      up: "down", down: "up",
-      left: "right", right: "left"
-    };
-    if (d !== opposite[direction]) nextDirection = d;
-  }
-
-  function move() {
-    direction = nextDirection;
-    const head = {...snake[0]};
-
-    if (direction === "up") head.y--;
-    if (direction === "down") head.y++;
-    if (direction === "left") head.x--;
-    if (direction === "right") head.x++;
-
-    if (
-      head.x < 0 || head.x >= cells ||
-      head.y < 0 || head.y >= cells ||
-      snake.some(s => s.x === head.x && s.y === head.y)
-    ) {
-      clearInterval(timer);
-      running = false;
-      message.textContent = "Game Over! Press Restart.";
-      return;
-    }
-
-    snake.unshift(head);
-
-    if (head.x === food.x && head.y === food.y) {
-      score++;
-      scoreText.textContent = score;
-      food = randomFood();
-    } else {
-      snake.pop();
-    }
-
-    draw();
-  }
-
-  startBtn.addEventListener("click", startGame);
-
-  document.querySelectorAll("#snake-section [data-dir]")
-    .forEach(btn => {
-      btn.addEventListener("click", () => {
-        changeDirection(btn.dataset.dir);
-      });
-    });
-
-  document.addEventListener("keydown", e => {
-    const keys = {
-      ArrowUp: "up",
-      ArrowDown: "down",
-      ArrowLeft: "left",
-      ArrowRight: "right"
-    };
-    if (keys[e.key] && running) {
-      e.preventDefault();
-      changeDirection(keys[e.key]);
-    }
-  });
-
-  snake = [{x: 10, y: 10}];
-  food = {x: 15, y: 10};
-  direction = "right";
-  nextDirection = "right";
-  score = 0;
-  running = false;
-  draw();
-})();
+// KEYBOARD CONTROLS
+document.addEventListener("keydown",function(e){
+ if(e.key==="ArrowLeft"){carMove(-1);fruitMove(-1);}
+ if(e.key==="ArrowRight"){carMove(1);fruitMove(1);}
+ if(e.key===" "||e.key==="ArrowUp"){birdJump();}
+ if(e.key==="ArrowDown")mazeMove(0,1);
+});
 </script>
 </body>
- </html>
+</html>
