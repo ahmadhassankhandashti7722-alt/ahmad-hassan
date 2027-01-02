@@ -369,4 +369,174 @@
 })();
 </script>
 /script>
+<style>
+#snake-section {
+  text-align: center;
+  padding: 25px 10px;
+  margin: 25px auto;
+  max-width: 500px;
+  background: #111827;
+  color: white;
+  border-radius: 15px;
+}
+#snakeCanvas {
+  background: #020617;
+  border: 3px solid #22c55e;
+  max-width: 100%;
+}
+#snake-section button {
+  padding: 10px 18px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: black;
+  font-weight: bold;
+}
+#snake-section .controls button {
+  min-width: 55px;
+  font-size: 20px;
+}
+</style>
+
+<section id="snake-section">
+  <h2>🐍 Snake Game</h2>
+  <p>Score: <span id="snakeScore">0</span></p>
+  <canvas id="snakeCanvas" width="300" height="300"></canvas>
+  <p id="snakeMessage">Press Start to Play!</p>
+  <button id="snakeStart">Start / Restart</button>
+
+  <div class="controls">
+    <div><button data-dir="up">⬆️</button></div>
+    <div>
+      <button data-dir="left">⬅️</button>
+      <button data-dir="down">⬇️</button>
+      <button data-dir="right">➡️</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const canvas = document.getElementById("snakeCanvas");
+  const ctx = canvas.getContext("2d");
+  const scoreText = document.getElementById("snakeScore");
+  const message = document.getElementById("snakeMessage");
+  const startBtn = document.getElementById("snakeStart");
+
+  const size = 15;
+  const cells = 20;
+  let snake, food, direction, nextDirection, score, timer, running;
+
+  function randomFood() {
+    let f;
+    do {
+      f = {
+        x: Math.floor(Math.random() * cells),
+        y: Math.floor(Math.random() * cells)
+      };
+    } while (snake.some(s => s.x === f.x && s.y === f.y));
+    return f;
+  }
+
+  function draw() {
+    ctx.fillStyle = "#020617";
+    ctx.fillRect(0, 0, 300, 300);
+
+    ctx.fillStyle = "#22c55e";
+    snake.forEach((part, i) => {
+      ctx.fillRect(part.x * size + 1, part.y * size + 1, 13, 13);
+    });
+
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(food.x * size + 2, food.y * size + 2, 11, 11);
+  }
+
+  function startGame() {
+    clearInterval(timer);
+    snake = [{x: 10, y: 10}];
+    direction = "right";
+    nextDirection = "right";
+    score = 0;
+    running = true;
+    scoreText.textContent = score;
+    message.textContent = "Use arrow buttons or keyboard!";
+    food = randomFood();
+    draw();
+    timer = setInterval(move, 140);
+  }
+
+  function changeDirection(d) {
+    const opposite = {
+      up: "down", down: "up",
+      left: "right", right: "left"
+    };
+    if (d !== opposite[direction]) nextDirection = d;
+  }
+
+  function move() {
+    direction = nextDirection;
+    const head = {...snake[0]};
+
+    if (direction === "up") head.y--;
+    if (direction === "down") head.y++;
+    if (direction === "left") head.x--;
+    if (direction === "right") head.x++;
+
+    if (
+      head.x < 0 || head.x >= cells ||
+      head.y < 0 || head.y >= cells ||
+      snake.some(s => s.x === head.x && s.y === head.y)
+    ) {
+      clearInterval(timer);
+      running = false;
+      message.textContent = "Game Over! Press Restart.";
+      return;
+    }
+
+    snake.unshift(head);
+
+    if (head.x === food.x && head.y === food.y) {
+      score++;
+      scoreText.textContent = score;
+      food = randomFood();
+    } else {
+      snake.pop();
+    }
+
+    draw();
+  }
+
+  startBtn.addEventListener("click", startGame);
+
+  document.querySelectorAll("#snake-section [data-dir]")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        changeDirection(btn.dataset.dir);
+      });
+    });
+
+  document.addEventListener("keydown", e => {
+    const keys = {
+      ArrowUp: "up",
+      ArrowDown: "down",
+      ArrowLeft: "left",
+      ArrowRight: "right"
+    };
+    if (keys[e.key] && running) {
+      e.preventDefault();
+      changeDirection(keys[e.key]);
+    }
+  });
+
+  snake = [{x: 10, y: 10}];
+  food = {x: 15, y: 10};
+  direction = "right";
+  nextDirection = "right";
+  score = 0;
+  running = false;
+  draw();
+})();
+</script>
+</body>
  </html>
