@@ -93,4 +93,105 @@
 </main>
 <footer><div class="wrap">© 2026 Ahmad Hassan · Personal Portfolio</div></footer>
 </body>
-</body> </html>
+
+<style>
+#tic-game {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 25px;
+  text-align: center;
+  background: #101b35;
+  color: white;
+  border-radius: 18px;
+  font-family: Arial, sans-serif;
+}
+#tic-game h2 { color: #9daaff; }
+#tic-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-width: 285px;
+  margin: 20px auto;
+}
+.tic-cell {
+  aspect-ratio: 1;
+  font-size: 35px;
+  font-weight: bold;
+  color: white;
+  background: #26365d;
+  border: 1px solid #7182c4;
+  border-radius: 12px;
+}
+#tic-status { margin: 15px; }
+#tic-reset {
+  background: #7667ff;
+  color: white;
+  border: 0;
+  padding: 12px 24px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+</style>
+
+<section id="tic-game">
+  <h2>🎮 Tic Tac Toe</h2>
+  <p>Play with your friend!</p>
+  <p id="tic-status">Player X's turn</p>
+  <div id="tic-board">
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+    <button class="tic-cell"></button>
+  </div>
+  <button id="tic-reset">Restart Game</button>
+</section>
+
+<script>
+(function () {
+  const cells = document.querySelectorAll("#tic-board .tic-cell");
+  const status = document.getElementById("tic-status");
+  const reset = document.getElementById("tic-reset");
+  let player = "X";
+  let finished = false;
+
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  cells.forEach((cell) => {
+    cell.addEventListener("click", () => {
+      if (finished || cell.textContent) return;
+
+      cell.textContent = player;
+
+      if (wins.some(line =>
+        line.every(i => cells[i].textContent === player)
+      )) {
+        status.textContent = "🎉 Player " + player + " wins!";
+        finished = true;
+      } else if ([...cells].every(c => c.textContent)) {
+        status.textContent = "It's a draw!";
+        finished = true;
+      } else {
+        player = player === "X" ? "O" : "X";
+        status.textContent = "Player " + player + "'s turn";
+      }
+    });
+  });
+
+  reset.addEventListener("click", () => {
+    cells.forEach(c => c.textContent = "");
+    player = "X";
+    finished = false;
+    status.textContent = "Player X's turn";
+  });
+})();
+</script>
+ </html>
